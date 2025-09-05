@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Econecta - Plataforma ESG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'eco-green': '#22c55e',
+                        'eco-dark': '#15803d',
+                        'eco-light': '#dcfce7'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200 fixed top-0 left-0 right-0 z-40">
+        <div class="flex items-center justify-between h-16 px-6">
+            <div class="flex items-center">
+                <button id="toggleSidebar" class="lg:hidden mr-4 p-2 rounded-lg hover:bg-gray-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+                <div class="flex items-center">
+                    <svg class="w-10 h-10 mr-3" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoGrad1" x1="498.29" y1="784.59" x2="827.15" y2="214.99" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" style="stop-color:#3AFF5B"/>
+                                <stop offset="0.18" style="stop-color:#3FE545"/>
+                                <stop offset="0.76" style="stop-color:#4D9604"/>
+                                <stop offset="1" style="stop-color:#4E9100"/>
+                            </linearGradient>
+                            <linearGradient id="logoGrad2" x1="338.88" y1="940.23" x2="779.28" y2="177.43" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" style="stop-color:#3AFF5B"/>
+                                <stop offset="0.18" style="stop-color:#3FE545"/>
+                                <stop offset="0.76" style="stop-color:#4D9604"/>
+                                <stop offset="1" style="stop-color:#4E9100"/>
+                            </linearGradient>
+                        </defs>
+                        <path fill="url(#logoGrad1)" stroke="#FFFFFF" stroke-width="4" d="M899.89,267.53V586.9c0,52.53-65.1,95.11-145.41,95.11H320.61V577.01h365.14c29.61,0,53.62-15.7,53.62-35.07V327.17h-9.3c74.84,0,139.16-29.42,167.43-71.55C899.05,259.39,899.89,263.42,899.89,267.53z"/>
+                        <path fill="url(#logoGrad2)" stroke="#FFFFFF" stroke-width="4" d="M898.21,902.39H342.45c-80.52,0-148.88-34.09-173.25-81.38c-3.9-7.55-6.62-15.45-8.12-23.62c-0.89-4.76-1.36-9.61-1.36-14.53V341.52c0-4.91,0.47-9.8,1.36-14.56c10.94-59.15,87.94-104.99,181.37-104.99h487.73c32.02,0,58.92,14.16,66.95,33.44c-28.26,42.13-92.59,71.55-167.43,71.55H400.53c-44.37,0-80.29,23.52-80.29,52.51v365.41c0,28.99,35.92,52.51,80.29,52.51h316.22c53.48,0,101.56,15.02,134.98,38.94C876.71,854.24,893.51,877.09,898.21,902.39z"/>
+                    </svg>
+                    <span class="text-2xl font-bold text-gray-900">Econecta</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center overflow-hidden">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Unifor_bras%C3%A3o.png/1200px-Unifor_bras%C3%A3o.png" alt="Unifor" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span class="text-white text-sm font-bold hidden">UN</span>
+                    </div>
+                    <div class="text-sm">
+                        <div class="font-medium text-gray-900">Unifor</div>
+                        <div class="text-gray-500">Universidade</div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="text-sm text-gray-500">Seus créditos</div>
+                    <div class="text-xl font-bold text-eco-green">5 💎</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed left-0 top-16 h-full w-64 bg-white shadow-lg transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out z-30 overflow-y-auto">
+        <nav class="p-4">
+            <ul class="space-y-2">
+                <li>
+                    <a href="#" data-section="dashboard" class="sidebar-link active flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-eco-light hover:text-eco-dark transition-colors">
+                        <span class="text-xl mr-3">📊</span>
+                        <span class="font-medium">Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="diagnostico" class="sidebar-link flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-eco-light hover:text-eco-dark transition-colors">
+                        <span class="text-xl mr-3">🎯</span>
+                        <span class="font-medium">Diagnóstico ESG</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="consultores" class="sidebar-link flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-eco-light hover:text-eco-dark transition-colors">
+                        <span class="text-xl mr-3">👨‍💼</span>
+                        <span class="font-medium">Consultores</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="projetos" class="sidebar-link flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-eco-light hover:text-eco-dark transition-colors">
+                        <span class="text-xl mr-3">📋</span>
+                        <span class="font-medium">Projetos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="chat" class="sidebar-link flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-eco-light hover:text-eco-dark transition-colors">
+                        <span class="text-xl mr-3">💬</span>
+                        <span class="font-medium">Chat</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="biblioteca" class="sidebar-link flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-eco-light hover:text-eco-dark transition-colors">
+                        <span class="text-xl mr-3">📚</span>
+                        <span class="font-medium">Biblioteca ESG</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="marketplace" class="sidebar-link flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-eco-light hover:text-eco-dark transition-colors">
+                        <span class="text-xl mr-3">🛒</span>
+                        <span class="font-medium">Marketplace Verde</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="configuracoes" class="sidebar-link flex items-center px-4 py-3 text-gray-700 rounded-lg hover:bg-eco-light hover:text-eco-dark transition-colors">
+                        <span class="text-xl mr-3">⚙️</span>
+                        <span class="font-medium">Configurações</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Overlay para mobile -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-20 lg:hidden hidden"></div>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="pt-16 min-h-screen lg:ml-64">
+        <!-- Dashboard Section -->
+        <div id="dashboard-section" class="section-content p-6">
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Dashboard ESG</h1>
+                        <p class="text-gray-600 mt-1">Visão geral da sustentabilidade e performance financeira</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="bg-eco-green text-white px-4 py-2 rounded-lg font-semibold hover:bg-eco-dark transition-colors">
+                            Comprar Créditos
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Métricas ESG -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Score ESG Geral</p>
+                            <p class="text-3xl font-bold text-eco-green">40%</p>
+                            <p class="text-sm text-green-600">+5% este mês</p>
+                        </div>
+                        <div class="w-12 h-12 bg-eco-light rounded-full flex items-center justify-center">
+                            <span class="text-2xl">📊</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Ambiental (E)</p>
+                            <p class="text-3xl font-bold text-green-600">35%</p>
+                            <p class="text-sm text-gray-500">Iniciante</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="text-2xl">🌱</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Social (S)</p>
+                            <p class="text-3xl font-bold text-blue-600">45%</p>
+                            <p class="text-sm text-blue-600">+3% este mês</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                            <span class="text-2xl">👥</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Governança (G)</p>
+                            <p class="text-3xl font-bold text-purple-600">40%</p>
+                            <p class="text-sm text-gray-500">Estável</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                            <span class="text-2xl">⚖️</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Métricas Financeiras -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">💰 Impacto Financeiro ESG</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center p-4 bg-green-50 rounded-lg">
+                        <div class="text-2xl font-bold text-green-600 mb-1">R$ 125.000</div>
+                        <p class="text-sm text-gray-600">Economia Energética Anual</p>
+                        <p class="text-xs text-green-600">+15% vs ano anterior</p>
+                    </div>
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <div class="text-2xl font-bold text-blue-600 mb-1">R$ 85.000</div>
+                        <p class="text-sm text-gray-600">Investimento em ESG</p>
+                        <p class="text-xs text-gray-500">Este ano</p>
+                    </div>
+                    <div class="text-center p-4 bg-purple-50 rounded-lg">
+                        <div class="text-2xl font-bold text-purple-600 mb-1">ROI 147%</div>
+                        <p class="text-sm text-gray-600">Retorno ESG</p>
+                        <p class="text-xs text-purple-600">Acima da média</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status dos Projetos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">📋 Status dos Projetos</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <span class="text-sm text-gray-700">Projetos Ativos</span>
+                            <span class="font-bold text-blue-600">3</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <span class="text-sm text-gray-700">Concluídos</span>
+                            <span class="font-bold text-green-600">12</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <span class="text-sm text-gray-700">Em Planejamento</span>
+                            <span class="font-bold text-orange-600">5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">👨‍💼 Consultores Ativos</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-eco-light rounded-lg">
+                            <div class="w-10 h-10 bg-eco-green rounded-full flex items-center justify-center text-white font-bold mr-3">ES</div>
+                            <div>
+                                <p class="font-medium text-gray-900">Especialista Sustentabilidade</p>
+                                <p class="text-sm text-gray-600">ISO 14001 • Ativo há 2 meses</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                            <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-3">DI</div>
+                            <div>
+                                <p class="font-medium text-gray-900">Especialista D&I</p>
+                                <p class="text-sm text-gray-600">Diversidade • Ativo há 1 mês</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Próximos Passos -->
+            <div class="bg-white rounded-xl shadow-sm p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">🚀 Próximos Passos Recomendados</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start p-4 bg-eco-light rounded-lg">
+                        <div class="w-8 h-8 bg-eco-green rounded-full flex items-center justify-center text-white font-bold mr-4 mt-1">1</div>
+                        <div class="flex-grow">
+                            <h4 class="font-semibold text-gray-900 mb-1">Implementar Sistema de Gestão de Resíduos</h4>
+                            <p class="text-sm text-gray-600 mb-3">Pode aumentar seu score ambiental em até 15 pontos e gerar economia de R$ 45.000/ano.</p>
+                            <button class="bg-eco-green text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-eco-dark transition-colors">
+                                Iniciar Projeto
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start p-4 bg-blue-50 rounded-lg">
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4 mt-1">2</div>
+                        <div class="flex-grow">
+                            <h4 class="font-semibold text-gray-900 mb-1">Certificação ISO 26000</h4>
+                            <p class="text-sm text-gray-600 mb-3">Melhore sua governança e responsabilidade social com esta certificação internacional.</p>
+                            <button class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-600 transition-colors">
+                                Ver Consultores
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Outras seções do dashboard -->
+        <div id="diagnostico-section" class="section-content p-6 hidden">
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <h1 class="text-2xl font-bold text-gray-900 mb-4">🎯 Diagnóstico ESG</h1>
+                <p class="text-gray-600">Relatórios detalhados e auditorias para compliance</p>
+            </div>
+
+            <!-- Score Detalhado -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">📊 Score ESG Detalhado</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="relative w-24 h-24 mx-auto mb-4">
+                            <svg class="w-24 h-24 transform -rotate-90" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="45" stroke="#e5e7eb" stroke-width="8" fill="none"/>
+                                <circle cx="60" cy="60" r="45" stroke="#22c55e" stroke-width="8" fill="none" 
+                                        stroke-dasharray="283" stroke-dashoffset="184" stroke-linecap="round"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-lg font-bold text-gray-900">35%</span>
+                            </div>
+                        </div>
+                        <h4 class="font-semibold text-gray-900">Ambiental</h4>
+                        <p class="text-sm text-gray-600">Gestão de recursos e impacto</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="relative w-24 h-24 mx-auto mb-4">
+                            <svg class="w-24 h-24 transform -rotate-90" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="45" stroke="#e5e7eb" stroke-width="8" fill="none"/>
+                                <circle cx="60" cy="60" r="45" stroke="#3b82f6" stroke-width="8" fill="none" 
+                                        stroke-dasharray="283" stroke-dashoffset="156" stroke-linecap="round"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-lg font-bold text-gray-900">45%</span>
+                            </div>
+                        </div>
+                        <h4 class="font-semibold text-gray-900">Social</h4>
+                        <p class="text-sm text-gray-600">Diversidade e bem-estar</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="relative w-24 h-24 mx-auto mb-4">
+                            <svg class="w-24 h-24 transform -rotate-90" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="45" stroke="#e5e7eb" stroke-width="8" fill="none"/>
+                                <circle cx="60" cy="60" r="45" stroke="#8b5cf6" stroke-width="8" fill="none" 
+                                        stroke-dasharray="283" stroke-dashoffset="170" stroke-linecap="round"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-lg font-bold text-gray-900">40%</span>
+                            </div>
+                        </div>
+                        <h4 class="font-semibold text-gray-900">Governança</h4>
+                        <p class="text-sm text-gray-600">Ética e transparência</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Relatórios de Auditoria -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">📋 Relatórios de Auditoria</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                                <span class="text-green-600">📄</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-900">Relatório Ambiental 2024</h4>
+                                <p class="text-sm text-gray-600">Auditoria completa • Gerado em 15/03/2024</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Aprovado</span>
+                            <button class="text-eco-green hover:text-eco-dark">Baixar PDF</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                <span class="text-blue-600">📄</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-900">Auditoria Social Q1 2024</h4>
+                                <p class="text-sm text-gray-600">Diversidade e inclusão • Gerado em 28/02/2024</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">Em Revisão</span>
+                            <button class="text-eco-green hover:text-eco-dark">Baixar PDF</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                                <span class="text-purple-600">📄</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-900">Compliance Governança</h4>
+                                <p class="text-sm text-gray-600">Ética e transparência • Gerado em 10/01/2024</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Certificado</span>
+                            <button class="text-eco-green hover:text-eco-dark">Baixar PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Análise de Gaps -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">🔍 Análise de Gaps</h3>
+                <div class="space-y-4">
+                    <div class="p-4 bg-red-50 border border-red-200 rounded-lg">
+                        <div class="flex items-start">
+                            <span class="text-red-500 text-xl mr-3">⚠️</span>
+                            <div>
+                                <h4 class="font-semibold text-red-900">Crítico: Gestão de Resíduos</h4>
+                                <p class="text-sm text-red-700 mb-2">Falta de política formal para descarte de resíduos eletrônicos</p>
+                                <button class="text-sm bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700">Ação Imediata</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <div class="flex items-start">
+                            <span class="text-yellow-500 text-xl mr-3">⚡</span>
+                            <div>
+                                <h4 class="font-semibold text-yellow-900">Moderado: Diversidade Liderança</h4>
+                                <p class="text-sm text-yellow-700 mb-2">Apenas 18% de diversidade em cargos executivos</p>
+                                <button class="text-sm bg-yellow-600 text-white px-3 py-1 rounded hover:bg-yellow-700">Planejar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <div class="flex items-start">
+                            <span class="text-blue-500 text-xl mr-3">💡</span>
+                            <div>
+                                <h4 class="font-semibold text-blue-900">Oportunidade: Energia Renovável</h4>
+                                <p class="text-sm text-blue-700 mb-2">Potencial para 40% de redução no consumo energético</p>
+                                <button class="text-sm bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">Explorar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ações Recomendadas -->
+            <div class="bg-white rounded-xl shadow-sm p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">🎯 Plano de Ação Recomendado</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center p-4 border-l-4 border-eco-green bg-eco-light">
+                        <div class="w-8 h-8 bg-eco-green rounded-full flex items-center justify-center text-white font-bold mr-4">1</div>
+                        <div class="flex-grow">
+                            <h4 class="font-semibold text-gray-900">Implementar ISO 14001</h4>
+                            <p class="text-sm text-gray-600">Prazo: 6 meses • Impacto: +20 pontos ESG</p>
+                        </div>
+                        <button class="bg-eco-green text-white px-4 py-2 rounded-lg text-sm hover:bg-eco-dark">Iniciar</button>
+                    </div>
+
+                    <div class="flex items-center p-4 border-l-4 border-blue-500 bg-blue-50">
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">2</div>
+                        <div class="flex-grow">
+                            <h4 class="font-semibold text-gray-900">Programa de Diversidade</h4>
+                            <p class="text-sm text-gray-600">Prazo: 3 meses • Impacto: +15 pontos ESG</p>
+                        </div>
+                        <button class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-600">Iniciar</button>
+                    </div>
+
+                    <div class="flex items-center p-4 border-l-4 border-purple-500 bg-purple-50">
+                        <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold mr-4">3</div>
+                        <div class="flex-grow">
+                            <h4 class="font-semibold text-gray-900">Código de Ética Atualizado</h4>
+                            <p class="text-sm text-gray-600">Prazo: 2 meses • Impacto: +10 pontos ESG</p>
+                        </div>
+                        <button class="bg-purple-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-purple-600">Iniciar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="consultores-section" class="section-content p-6 hidden">
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900 mb-2">👨‍💼 Consultores ESG</h1>
+                        <p class="text-gray-600">Especialistas compatíveis com seu perfil e necessidades</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-eco-green">
+                            <option>Todas as especialidades</option>
+                            <option>Ambiental</option>
+                            <option>Social</option>
+                            <option>Governança</option>
+                        </select>
+                        <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-eco-green">
+                            <option>Ordenar por Match</option>
+                            <option>Menor preço</option>
+                            <option>Melhor avaliação</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Consultores Recomendados -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- Consultor 1 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border-2 border-eco-green">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-eco-green rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                                ES
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Dr. Eduardo Silva</h3>
+                                <p class="text-sm text-gray-600">Especialista em Sustentabilidade</p>
+                                <div class="flex items-center mt-1">
+                                    <span class="text-yellow-400 mr-1">★★★★★</span>
+                                    <span class="text-sm text-gray-600">4.9 (127 avaliações)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-eco-green mb-1">95% Match</div>
+                            <div class="text-sm text-gray-600">R$ 450/h</div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-sm text-gray-700 mb-4">Especialista em implementação de sistemas de gestão ambiental e certificações ISO 14001. Mais de 15 anos de experiência no setor educacional e corporativo.</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">ISO 14001</span>
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Gestão de Resíduos</span>
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Energia Renovável</span>
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Educação</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-600">
+                            <span class="font-medium">Disponível:</span> Esta semana
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">Ver Perfil</button>
+                            <button class="px-4 py-2 bg-eco-green text-white rounded-lg hover:bg-eco-dark">Contratar (1 💎)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consultor 2 -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                                DI
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Dra. Isabel Costa</h3>
+                                <p class="text-sm text-gray-600">Especialista em D&I</p>
+                                <div class="flex items-center mt-1">
+                                    <span class="text-yellow-400 mr-1">★★★★★</span>
+                                    <span class="text-sm text-gray-600">4.8 (89 avaliações)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-blue-600 mb-1">88% Match</div>
+                            <div class="text-sm text-gray-600">R$ 380/h</div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-sm text-gray-700 mb-4">Consultora especializada em programas de diversidade e inclusão para instituições de ensino. Foco em acessibilidade, equidade e políticas sociais.</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Diversidade</span>
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Inclusão</span>
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Acessibilidade</span>
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Políticas Sociais</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-600">
+                            <span class="font-medium">Disponível:</span> Próxima semana
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">Ver Perfil</button>
+                            <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">Contratar (1 💎)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consultor 3 -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                                GC
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Dr. Gabriel Carvalho</h3>
+                                <p class="text-sm text-gray-600">Especialista em Governança</p>
+                                <div class="flex items-center mt-1">
+                                    <span class="text-yellow-400 mr-1">★★★★☆</span>
+                                    <span class="text-sm text-gray-600">4.7 (64 avaliações)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-purple-600 mb-1">82% Match</div>
+                            <div class="text-sm text-gray-600">R$ 420/h</div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-sm text-gray-700 mb-4">Especialista em governança corporativa, compliance e ética empresarial. Experiência em implementação de códigos de conduta e transparência.</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Governança</span>
+                        <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Compliance</span>
+                        <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Ética</span>
+                        <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Transparência</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-600">
+                            <span class="font-medium">Disponível:</span> Em 2 semanas
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">Ver Perfil</button>
+                            <button class="px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600">Contratar (1 💎)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consultor 4 -->
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-start">
+                            <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                                ER
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Eng. Ana Rodrigues</h3>
+                                <p class="text-sm text-gray-600">Especialista em Energia</p>
+                                <div class="flex items-center mt-1">
+                                    <span class="text-yellow-400 mr-1">★★★★★</span>
+                                    <span class="text-sm text-gray-600">4.9 (156 avaliações)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold text-orange-600 mb-1">78% Match</div>
+                            <div class="text-sm text-gray-600">R$ 520/h</div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-sm text-gray-700 mb-4">Engenheira especializada em eficiência energética e implementação de sistemas de energia renovável em instituições educacionais.</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">Energia Solar</span>
+                        <span class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">Eficiência Energética</span>
+                        <span class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">Sustentabilidade</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-600">
+                            <span class="font-medium">Disponível:</span> Próximo mês
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">Ver Perfil</button>
+                            <button class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">Contratar (1 💎)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seus Créditos -->
+            <div class="bg-gradient-to-r from-eco-light to-green-100 rounded-xl p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">💎 Seus Créditos</h3>
+                        <p class="text-sm text-gray-600">Você tem créditos suficientes para contratar consultores</p>
+                        <div class="flex items-center mt-2">
+                            <span class="text-2xl font-bold text-eco-green mr-2">5 💎</span>
+                            <span class="text-sm text-gray-600">disponíveis</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <button class="bg-eco-green text-white px-6 py-3 rounded-lg font-semibold hover:bg-eco-dark transition-colors mb-2">
+                            Comprar Mais Créditos
+                        </button>
+                        <p class="text-xs text-gray-600">1 crédito = 1 hora de consultoria</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="projetos-section" class="section-content p-6 hidden">
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900 mb-2">📋 Projetos ESG</h1>
+                        <p class="text-gray-600">Acompanhe todos os projetos de sustentabilidade em andamento</p>
+                    </div>
+                    <button class="bg-eco-green text-white px-4 py-2 rounded-lg font-semibold hover:bg-eco-dark transition-colors">
+                        + Novo Projeto
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="bg-white rounded-xl shadow-sm p-4 mb-6">
+                <div class="flex items-center space-x-4">
+                    <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-eco-green">
+                        <option>Todos os Status</option>
+                        <option>Em Andamento</option>
+                        <option>Concluído</option>
+                        <option>Pausado</option>
+                        <option>Planejamento</option>
+                    </select>
+                    <select class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-eco-green">
+                        <option>Todas as Categorias</option>
+                        <option>Ambiental</option>
+                        <option>Social</option>
+                        <option>Governança</option>
+                    </select>
+                    <input type="text" placeholder="Buscar projetos..." class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-eco-green">
+                </div>
+            </div>
+
+            <!-- Projetos Ativos -->
+            <div class="space-y-6">
+                <!-- Projeto 1 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-eco-green">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-eco-green rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                ISO
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Implementação ISO 14001</h3>
+                                <p class="text-sm text-gray-600">Sistema de Gestão Ambiental</p>
+                                <div class="flex items-center mt-2">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full mr-2">Em Andamento</span>
+                                    <span class="px-2 py-1 bg-eco-light text-eco-dark text-xs rounded-full">Ambiental</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Prazo: 15/09/2024</p>
+                            <p class="text-sm font-medium text-eco-green">Dr. Eduardo Silva</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-600">Progresso</span>
+                            <span class="text-sm font-medium text-gray-900">65%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-eco-green h-2 rounded-full" style="width: 65%"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="text-center p-3 bg-gray-50 rounded-lg">
+                            <div class="text-lg font-bold text-gray-900">8</div>
+                            <p class="text-sm text-gray-600">Tarefas Concluídas</p>
+                        </div>
+                        <div class="text-center p-3 bg-gray-50 rounded-lg">
+                            <div class="text-lg font-bold text-orange-600">4</div>
+                            <p class="text-sm text-gray-600">Em Andamento</p>
+                        </div>
+                        <div class="text-center p-3 bg-gray-50 rounded-lg">
+                            <div class="text-lg font-bold text-blue-600">R$ 45.000</div>
+                            <p class="text-sm text-gray-600">Orçamento</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex space-x-2">
+                            <button class="px-4 py-2 bg-eco-green text-white rounded-lg text-sm hover:bg-eco-dark">Ver Detalhes</button>
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50">Relatório</button>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="mr-2">Última atualização:</span>
+                            <span>Hoje, 14:30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 2 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-blue-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                D&I
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Programa de Diversidade e Inclusão</h3>
+                                <p class="text-sm text-gray-600">Políticas de equidade e acessibilidade</p>
+                                <div class="flex items-center mt-2">
+                                    <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full mr-2">Em Andamento</span>
+                                    <span class="px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-full">Social</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Prazo: 30/08/2024</p>
+                            <p class="text-sm font-medium text-blue-600">Dra. Isabel Costa</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-600">Progresso</span>
+                            <span class="text-sm font-medium text-gray-900">40%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-500 h-2 rounded-full" style="width: 40%"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="text-center p-3 bg-gray-50 rounded-lg">
+                            <div class="text-lg font-bold text-gray-900">5</div>
+                            <p class="text-sm text-gray-600">Tarefas Concluídas</p>
+                        </div>
+                        <div class="text-center p-3 bg-gray-50 rounded-lg">
+                            <div class="text-lg font-bold text-orange-600">7</div>
+                            <p class="text-sm text-gray-600">Em Andamento</p>
+                        </div>
+                        <div class="text-center p-3 bg-gray-50 rounded-lg">
+                            <div class="text-lg font-bold text-blue-600">R$ 28.000</div>
+                            <p class="text-sm text-gray-600">Orçamento</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex space-x-2">
+                            <button class="px-4 py-2 bg-blue-500 text-white rounded-lg text-sm hover:bg-blue-600">Ver Detalhes</button>
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50">Relatório</button>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="mr-2">Última atualização:</span>
+                            <span>Ontem, 16:45</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projeto 3 -->
+                <div class="bg-white rounded-xl shadow-sm p-6 border-l-4 border-orange-500">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                ☀️
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">Sistema de Energia Solar</h3>
+                                <p class="text-sm text-gray-600">Instalação de painéis fotovoltaicos</p>
+                                <div class="flex items-center mt-2">
+                                    <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full mr-2">Planejamento</span>
+                                    <span class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">Ambiental</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Prazo: 15/12/2024</p>
+                            <p class="text-sm font-medium text-orange-600">Eng. Ana Rodrigues</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-gray-600">Progresso</span>
+                            <span class="text-sm font-medium text-gray-900">15%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-orange-500 h-2 rounded-full" style="width: 15%"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="text-center p-3 bg-gray-50 rounded-lg">
+                            <div class="text-lg font-bold text-gray-900">2</div>
+                            <p class="text-sm text-gray-600">Tarefas Concluídas</p>
+                        </div>
+                        <div class="text-center p-3 bg-gray-50 rounded-lg">
+                            <div class="text-lg font-bold text-orange-600">3</div>
+                            <p class="text-sm text-gray-600">Em Andamento</p>
+                        </div>
+                        <div class="text-center p-3 bg-gray-50 rounded-lg">
+                            <div class="text-lg font-bold text-orange-600">R$ 180.000</div>
+                            <p class="text-sm text-gray-600">Orçamento</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <div class="flex space-x-2">
+                            <button class="px-4 py-2 bg-orange-500 text-white rounded-lg text-sm hover:bg-orange-600">Ver Detalhes</button>
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg text-sm hover:bg-gray-50">Relatório</button>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="mr-2">Última atualização:</span>
+                            <span>3 dias atrás</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumo dos Projetos -->
+            <div class="mt-6 bg-gradient-to-r from-eco-light to-green-100 rounded-xl p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">📊 Resumo dos Projetos</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-eco-green">3</div>
+                        <p class="text-sm text-gray-600">Projetos Ativos</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-blue-600">R$ 253.000</div>
+                        <p class="text-sm text-gray-600">Investimento Total</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-orange-600">40%</div>
+                        <p class="text-sm text-gray-600">Progresso Médio</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-purple-600">+25</div>
+                        <p class="text-sm text-gray-600">Pontos ESG Esperados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="chat-section" class="section-content p-6 hidden">
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <h1 class="text-2xl font-bold text-gray-900 mb-2">💬 Chat com Consultores</h1>
+                <p class="text-gray-600">Converse diretamente com seus consultores contratados</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Lista de Conversas -->
+                <div class="bg-white rounded-xl shadow-sm p-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Conversas Ativas</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 bg-eco-light rounded-lg cursor-pointer hover:bg-green-100 border-2 border-eco-green">
+                            <div class="w-12 h-12 bg-eco-green rounded-full flex items-center justify-center text-white font-bold mr-3">
+                                ES
+                            </div>
+                            <div class="flex-grow">
+                                <h4 class="font-medium text-gray-900">Dr. Eduardo Silva</h4>
+                                <p class="text-sm text-gray-600 truncate">Sobre o projeto ISO 14001...</p>
+                                <span class="text-xs text-green-600">● Online</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="w-2 h-2 bg-red-500 rounded-full inline-block"></span>
+                                <p class="text-xs text-gray-500 mt-1">14:30</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-3">
+                                DI
+                            </div>
+                            <div class="flex-grow">
+                                <h4 class="font-medium text-gray-900">Dra. Isabel Costa</h4>
+                                <p class="text-sm text-gray-600 truncate">Relatório de diversidade pronto</p>
+                                <span class="text-xs text-gray-500">Offline</span>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-gray-500">Ontem</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Área de Chat -->
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-sm flex flex-col h-96">
+                    <!-- Header do Chat -->
+                    <div class="flex items-center p-4 border-b border-gray-200">
+                        <div class="w-10 h-10 bg-eco-green rounded-full flex items-center justify-center text-white font-bold mr-3">
+                            ES
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-900">Dr. Eduardo Silva</h4>
+                            <p class="text-sm text-green-600">● Online</p>
+                        </div>
+                        <div class="ml-auto flex space-x-2">
+                            <button class="p-2 text-gray-500 hover:text-gray-700 rounded-lg hover:bg-gray-100">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                            </button>
+                            <button class="p-2 text-gray-500 hover:text-gray-700 rounded-lg hover:bg-gray-100">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mensagens -->
+                    <div class="flex-grow p-4 overflow-y-auto space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-eco-green rounded-full flex items-center justify-center text-white text-sm font-bold mr-3">
+                                ES
+                            </div>
+                            <div class="bg-gray-100 rounded-lg p-3 max-w-xs">
+                                <p class="text-sm text-gray-900">Olá! Recebi os documentos da Unifor. Vou analisar e preparar o plano de implementação da ISO 14001.</p>
+                                <span class="text-xs text-gray-500 mt-1 block">14:25</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start justify-end">
+                            <div class="bg-eco-green rounded-lg p-3 max-w-xs text-white">
+                                <p class="text-sm">Perfeito! Quando você estima que teremos o primeiro relatório?</p>
+                                <span class="text-xs text-green-200 mt-1 block">14:27</span>
+                            </div>
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-bold ml-3">
+                                U
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-eco-green rounded-full flex items-center justify-center text-white text-sm font-bold mr-3">
+                                ES
+                            </div>
+                            <div class="bg-gray-100 rounded-lg p-3 max-w-xs">
+                                <p class="text-sm text-gray-900">Acredito que em 2 semanas já teremos um diagnóstico completo e o plano de ação detalhado. Vou agendar uma reunião para apresentar os resultados.</p>
+                                <span class="text-xs text-gray-500 mt-1 block">14:30</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center">
+                            <span class="text-xs text-gray-500 bg-gray-100 px-3 py-1 rounded-full">Dr. Eduardo está digitando...</span>
+                        </div>
+                    </div>
+
+                    <!-- Input de Mensagem -->
+                    <div class="p-4 border-t border-gray-200">
+                        <div class="flex items-center space-x-3">
+                            <button class="p-2 text-gray-500 hover:text-gray-700 rounded-lg hover:bg-gray-100">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path>
+                                </svg>
+                            </button>
+                            <input type="text" placeholder="Digite sua mensagem..." class="flex-grow px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-eco-green focus:border-transparent">
+                            <button class="bg-eco-green text-white p-2 rounded-lg hover:bg-eco-dark transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informações Adicionais -->
+            <div class="mt-6 bg-blue-50 rounded-xl p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">💡 Dicas para o Chat</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-start">
+                        <span class="text-blue-500 text-xl mr-3">📞</span>
+                        <div>
+                            <h4 class="font-medium text-gray-900">Chamadas de Vídeo</h4>
+                            <p class="text-sm text-gray-600">Agende reuniões virtuais diretamente pelo chat</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-blue-500 text-xl mr-3">📎</span>
+                        <div>
+                            <h4 class="font-medium text-gray-900">Compartilhar Arquivos</h4>
+                            <p class="text-sm text-gray-600">Envie documentos e relatórios facilmente</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-blue-500 text-xl mr-3">⏰</span>
+                        <div>
+                            <h4 class="font-medium text-gray-900">Horário de Atendimento</h4>
+                            <p class="text-sm text-gray-600">Segunda a sexta, das 8h às 18h</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-blue-500 text-xl mr-3">🔒</span>
+                        <div>
+                            <h4 class="font-medium text-gray-900">Segurança</h4>
+                            <p class="text-sm text-gray-600">Todas as conversas são criptografadas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="biblioteca-section" class="section-content p-6 hidden">
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <h1 class="text-2xl font-bold text-gray-900 mb-2">📚 Biblioteca ESG</h1>
+                <p class="text-gray-600">Guias de treinamento e recursos educativos para sua equipe</p>
+            </div>
+
+            <!-- Categorias de Treinamento -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div class="bg-gradient-to-br from-green-50 to-eco-light rounded-xl p-6 border border-green-200">
+                    <div class="w-12 h-12 bg-eco-green rounded-full flex items-center justify-center text-white text-2xl mb-4">🌱</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Ambiental</h3>
+                    <p class="text-sm text-gray-600 mb-4">Gestão de recursos, energia e impacto ambiental</p>
+                    <div class="text-sm text-eco-dark font-medium">12 cursos disponíveis</div>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border border-blue-200">
+                    <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white text-2xl mb-4">👥</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Social</h3>
+                    <p class="text-sm text-gray-600 mb-4">Diversidade, inclusão e responsabilidade social</p>
+                    <div class="text-sm text-blue-600 font-medium">8 cursos disponíveis</div>
+                </div>
+
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-6 border border-purple-200">
+                    <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white text-2xl mb-4">⚖️</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Governança</h3>
+                    <p class="text-sm text-gray-600 mb-4">Ética, compliance e transparência</p>
+                    <div class="text-sm text-purple-600 font-medium">6 cursos disponíveis</div>
+                </div>
+            </div>
+
+            <!-- Cursos Recomendados -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">🎯 Cursos Recomendados para Unifor</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="w-16 h-16 bg-eco-green rounded-lg flex items-center justify-center text-white text-2xl mr-4">
+                            🌿
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-semibold text-gray-900">Gestão de Resíduos em Instituições de Ensino</h4>
+                            <p class="text-sm text-gray-600 mb-2">Aprenda a implementar um sistema eficiente de gestão de resíduos</p>
+                            <div class="flex items-center space-x-4">
+                                <span class="text-xs bg-eco-light text-eco-dark px-2 py-1 rounded-full">Ambiental</span>
+                                <span class="text-xs text-gray-500">⏱️ 2h 30min</span>
+                                <span class="text-xs text-gray-500">👥 Para toda equipe</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <button class="bg-eco-green text-white px-4 py-2 rounded-lg text-sm hover:bg-eco-dark">Iniciar Curso</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="w-16 h-16 bg-blue-500 rounded-lg flex items-center justify-center text-white text-2xl mr-4">
+                            🤝
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-semibold text-gray-900">Diversidade e Inclusão no Ambiente Acadêmico</h4>
+                            <p class="text-sm text-gray-600 mb-2">Construa um ambiente mais inclusivo e diverso</p>
+                            <div class="flex items-center space-x-4">
+                                <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Social</span>
+                                <span class="text-xs text-gray-500">⏱️ 3h 15min</span>
+                                <span class="text-xs text-gray-500">👥 Liderança</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <button class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-600">Iniciar Curso</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="w-16 h-16 bg-purple-500 rounded-lg flex items-center justify-center text-white text-2xl mr-4">
+                            📋
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-semibold text-gray-900">Código de Ética e Compliance</h4>
+                            <p class="text-sm text-gray-600 mb-2">Fundamentos de ética empresarial e compliance</p>
+                            <div class="flex items-center space-x-4">
+                                <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full">Governança</span>
+                                <span class="text-xs text-gray-500">⏱️ 1h 45min</span>
+                                <span class="text-xs text-gray-500">👥 Obrigatório</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <button class="bg-purple-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-purple-600">Iniciar Curso</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progresso da Equipe -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">📊 Progresso da Equipe</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-gray-600">Gestão de Resíduos</span>
+                                <span class="text-sm font-medium text-gray-900">45% (18/40 funcionários)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-eco-green h-2 rounded-full" style="width: 45%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-gray-600">Diversidade e Inclusão</span>
+                                <span class="text-sm font-medium text-gray-900">30% (12/40 funcionários)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-500 h-2 rounded-full" style="width: 30%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-gray-600">Código de Ética</span>
+                                <span class="text-sm font-medium text-gray-900">85% (34/40 funcionários)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-purple-500 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">🏆 Certificações Disponíveis</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                            <div class="flex items-center">
+                                <span class="text-green-600 text-xl mr-3">🌱</span>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Especialista Ambiental</h4>
+                                    <p class="text-sm text-gray-600">Complete 5 cursos ambientais</p>
+                                </div>
+                            </div>
+                            <span class="text-sm text-green-600 font-medium">2/5</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                            <div class="flex items-center">
+                                <span class="text-blue-600 text-xl mr-3">👥</span>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Líder Inclusivo</h4>
+                                    <p class="text-sm text-gray-600">Complete 3 cursos sociais</p>
+                                </div>
+                            </div>
+                            <span class="text-sm text-blue-600 font-medium">1/3</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
+                            <div class="flex items-center">
+                                <span class="text-purple-600 text-xl mr-3">⚖️</span>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Compliance Expert</h4>
+                                    <p class="text-sm text-gray-600">Complete 4 cursos de governança</p>
+                                </div>
+                            </div>
+                            <span class="text-sm text-purple-600 font-medium">3/4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recursos Adicionais -->
+            <div class="bg-gradient-to-r from-eco-light to-green-100 rounded-xl p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">📖 Recursos Adicionais</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-lg p-4">
+                        <span class="text-2xl mb-2 block">📄</span>
+                        <h4 class="font-medium text-gray-900 mb-1">Guias em PDF</h4>
+                        <p class="text-sm text-gray-600">Materiais para download e consulta offline</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4">
+                        <span class="text-2xl mb-2 block">🎥</span>
+                        <h4 class="font-medium text-gray-900 mb-1">Webinars</h4>
+                        <p class="text-sm text-gray-600">Sessões ao vivo com especialistas</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4">
+                        <span class="text-2xl mb-2 block">📊</span>
+                        <h4 class="font-medium text-gray-900 mb-1">Templates</h4>
+                        <p class="text-sm text-gray-600">Modelos prontos para implementação</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="marketplace-section" class="section-content p-6 hidden">
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900 mb-2">🛒 Marketplace Verde</h1>
+                        <p class="text-gray-600">Fornecedores sustentáveis e produtos ecológicos</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <input type="text" placeholder="Buscar produtos..." class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-eco-green">
+                        <button class="bg-eco-green text-white px-4 py-2 rounded-lg hover:bg-eco-dark">Buscar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categorias -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white rounded-xl shadow-sm p-4 text-center hover:shadow-md transition-shadow cursor-pointer">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-2xl">☀️</span>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-1">Energia Solar</h3>
+                    <p class="text-sm text-gray-600">Painéis e sistemas</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-4 text-center hover:shadow-md transition-shadow cursor-pointer">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-2xl">📦</span>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-1">Embalagens</h3>
+                    <p class="text-sm text-gray-600">Recicláveis e biodegradáveis</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-4 text-center hover:shadow-md transition-shadow cursor-pointer">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-2xl">💧</span>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-1">Gestão de Água</h3>
+                    <p class="text-sm text-gray-600">Sistemas de reuso</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-4 text-center hover:shadow-md transition-shadow cursor-pointer">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-2xl">♻️</span>
+                    </div>
+                    <h3 class="font-semibold text-gray-900 mb-1">Reciclagem</h3>
+                    <p class="text-sm text-gray-600">Equipamentos e serviços</p>
+                </div>
+            </div>
+
+            <!-- Produtos em Destaque -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">⭐ Produtos em Destaque</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Produto 1 -->
+                    <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                        <div class="w-full h-32 bg-gradient-to-br from-yellow-100 to-orange-100 rounded-lg flex items-center justify-center mb-4">
+                            <span class="text-4xl">☀️</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Sistema Solar 10kW</h4>
+                        <p class="text-sm text-gray-600 mb-3">Kit completo para instalação em universidades. Economia de até 80% na conta de energia.</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-lg font-bold text-eco-green">R$ 45.000</span>
+                            <div class="flex items-center">
+                                <span class="text-yellow-400 mr-1">★★★★★</span>
+                                <span class="text-sm text-gray-600">(24)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Certificado</span>
+                            <button class="bg-eco-green text-white px-4 py-2 rounded-lg text-sm hover:bg-eco-dark">Solicitar Orçamento</button>
+                        </div>
+                    </div>
+
+                    <!-- Produto 2 -->
+                    <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                        <div class="w-full h-32 bg-gradient-to-br from-green-100 to-eco-light rounded-lg flex items-center justify-center mb-4">
+                            <span class="text-4xl">📦</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Embalagens Biodegradáveis</h4>
+                        <p class="text-sm text-gray-600 mb-3">Caixas e sacolas 100% biodegradáveis para cantinas e eventos universitários.</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-lg font-bold text-eco-green">R$ 2.50/un</span>
+                            <div class="flex items-center">
+                                <span class="text-yellow-400 mr-1">★★★★☆</span>
+                                <span class="text-sm text-gray-600">(18)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Eco-Friendly</span>
+                            <button class="bg-eco-green text-white px-4 py-2 rounded-lg text-sm hover:bg-eco-dark">Solicitar Orçamento</button>
+                        </div>
+                    </div>
+
+                    <!-- Produto 3 -->
+                    <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                        <div class="w-full h-32 bg-gradient-to-br from-blue-100 to-cyan-100 rounded-lg flex items-center justify-center mb-4">
+                            <span class="text-4xl">💧</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Sistema de Reuso de Água</h4>
+                        <p class="text-sm text-gray-600 mb-3">Tratamento e reuso de água para irrigação e limpeza. Reduz consumo em 40%.</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-lg font-bold text-eco-green">R$ 28.000</span>
+                            <div class="flex items-center">
+                                <span class="text-yellow-400 mr-1">★★★★★</span>
+                                <span class="text-sm text-gray-600">(12)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Sustentável</span>
+                            <button class="bg-eco-green text-white px-4 py-2 rounded-lg text-sm hover:bg-eco-dark">Solicitar Orçamento</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fornecedores Certificados -->
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">🏆 Fornecedores Certificados</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="w-16 h-16 bg-eco-green rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                            ES
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-semibold text-gray-900">EcoSolar Brasil</h4>
+                            <p class="text-sm text-gray-600 mb-2">Especialista em energia solar para instituições de ensino</p>
+                            <div class="flex items-center space-x-4">
+                                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">ISO 14001</span>
+                                <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">5 anos no mercado</span>
+                                <div class="flex items-center">
+                                    <span class="text-yellow-400 mr-1">★★★★★</span>
+                                    <span class="text-sm text-gray-600">4.9 (156 avaliações)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <button class="bg-eco-green text-white px-4 py-2 rounded-lg text-sm hover:bg-eco-dark">Ver Produtos</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                            EP
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-semibold text-gray-900">EcoPack Soluções</h4>
+                            <p class="text-sm text-gray-600 mb-2">Embalagens sustentáveis e biodegradáveis</p>
+                            <div class="flex items-center space-x-4">
+                                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">FSC Certificado</span>
+                                <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">3 anos no mercado</span>
+                                <div class="flex items-center">
+                                    <span class="text-yellow-400 mr-1">★★★★☆</span>
+                                    <span class="text-sm text-gray-600">4.7 (89 avaliações)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <button class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-600">Ver Produtos</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                        <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                            AR
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-semibold text-gray-900">AquaReuso Tecnologia</h4>
+                            <p class="text-sm text-gray-600 mb-2">Sistemas de tratamento e reuso de água</p>
+                            <div class="flex items-center space-x-4">
+                                <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">ABNT Certificado</span>
+                                <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full">7 anos no mercado</span>
+                                <div class="flex items-center">
+                                    <span class="text-yellow-400 mr-1">★★★★★</span>
+                                    <span class="text-sm text-gray-600">4.8 (67 avaliações)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <button class="bg-purple-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-purple-600">Ver Produtos</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Benefícios do Marketplace -->
+            <div class="bg-gradient-to-r from-eco-light to-green-100 rounded-xl p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">💡 Benefícios do Marketplace Verde</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-lg p-4">
+                        <span class="text-2xl mb-2 block">✅</span>
+                        <h4 class="font-medium text-gray-900 mb-1">Fornecedores Verificados</h4>
+                        <p class="text-sm text-gray-600">Todos os fornecedores passam por processo de certificação ESG</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4">
+                        <span class="text-2xl mb-2 block">💰</span>
+                        <h4 class="font-medium text-gray-900 mb-1">Preços Competitivos</h4>
+                        <p class="text-sm text-gray-600">Negocie diretamente e obtenha os melhores preços</p>
+                    </div>
+                    <div class="bg-white rounded-lg p-4">
+                        <span class="text-2xl mb-2 block">🚚</span>
+                        <h4 class="font-medium text-gray-900 mb-1">Entrega Garantida</h4>
+                        <p class="text-sm text-gray-600">Logística sustentável com prazo de entrega assegurado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="configuracoes-section" class="section-content p-6 hidden">
+            <div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+                <h1 class="text-2xl font-bold text-gray-900 mb-2">⚙️ Configurações</h1>
+                <p class="text-gray-600">Gerencie empresa, equipe, planos e créditos</p>
+            </div>
+
+            <!-- Tabs de Configuração -->
+            <div class="bg-white rounded-xl shadow-sm mb-6">
+                <div class="border-b border-gray-200">
+                    <nav class="flex space-x-8 px-6">
+                        <button class="config-tab active py-4 px-1 border-b-2 border-eco-green font-medium text-sm text-eco-green" data-tab="empresa">
+                            🏢 Empresa
+                        </button>
+                        <button class="config-tab py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700" data-tab="equipe">
+                            👥 Equipe
+                        </button>
+                        <button class="config-tab py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700" data-tab="plano">
+                            💎 Plano
+                        </button>
+                        <button class="config-tab py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-500 hover:text-gray-700" data-tab="creditos">
+                            💰 Créditos
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Configurações da Empresa -->
+                <div id="empresa-tab" class="config-content p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Informações da Empresa</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nome da Empresa</label>
+                            <input type="text" value="Unifor" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-eco-green">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">CNPJ</label>
+                            <input type="text" value="07.296.483/0001-17" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-eco-green">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Setor</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-eco-green">
+                                <option selected>Educação</option>
+                                <option>Tecnologia</option>
+                                <option>Saúde</option>
+                                <option>Financeiro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Número de Funcionários</label>
+                            <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-eco-green">
+                                <option>1-50</option>
+                                <option>51-200</option>
+                                <option>201-500</option>
+                                <option selected>501-1000</option>
+                                <option>1000+</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Endereço</label>
+                            <input type="text" value="Av. Washington Soares, 1321 - Edson Queiroz, Fortaleza - CE" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-eco-green">
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <button class="bg-eco-green text-white px-6 py-3 rounded-lg font-semibold hover:bg-eco-dark">
+                            Salvar Alterações
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Configurações da Equipe -->
+                <div id="equipe-tab" class="config-content p-6 hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Gerenciar Equipe</h3>
+                        <button class="bg-eco-green text-white px-4 py-2 rounded-lg font-semibold hover:bg-eco-dark">
+                            + Adicionar Membro
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                    AD
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Admin Principal</h4>
+                                    <p class="text-sm text-gray-600">admin@unifor.br</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="px-3 py-1 bg-green-100 text-green-800 text-sm rounded-full">Administrador</span>
+                                <button class="text-gray-400 hover:text-gray-600">⚙️</button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                    GS
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Gestor Sustentabilidade</h4>
+                                    <p class="text-sm text-gray-600">sustentabilidade@unifor.br</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">Editor</span>
+                                <button class="text-gray-400 hover:text-gray-600">⚙️</button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-orange-600 rounded-full flex items-center justify-center text-white font-bold mr-4">
+                                    RH
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-gray-900">Recursos Humanos</h4>
+                                    <p class="text-sm text-gray-600">rh@unifor.br</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="px-3 py-1 bg-gray-100 text-gray-800 text-sm rounded-full">Visualizador</span>
+                                <button class="text-gray-400 hover:text-gray-600">⚙️</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 bg-blue-50 rounded-lg p-4">
+                        <h4 class="font-medium text-gray-900 mb-2">Permissões</h4>
+                        <div class="text-sm text-gray-600 space-y-1">
+                            <p><strong>Administrador:</strong> Acesso total, pode gerenciar equipe e configurações</p>
+                            <p><strong>Editor:</strong> Pode criar projetos, contratar consultores e gerar relatórios</p>
+                            <p><strong>Visualizador:</strong> Apenas visualização de dados e relatórios</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configurações do Plano -->
+                <div id="plano-tab" class="config-content p-6 hidden">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-6">Seu Plano Atual</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <!-- Plano Básico -->
+                        <div class="border border-gray-200 rounded-xl p-6">
+                            <div class="text-center mb-4">
+                                <h4 class="text-lg font-semibold text-gray-900">Básico</h4>
+                                <div class="text-3xl font-bold text-gray-900 mt-2">R$ 299</div>
+                                <p class="text-sm text-gray-600">/mês</p>
+                            </div>
+                            <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                                <li class="flex items-center">✅ Diagnóstico ESG básico</li>
+                                <li class="flex items-center">✅ 2 consultores por mês</li>
+                                <li class="flex items-center">✅ Relatórios mensais</li>
+                                <li class="flex items-center">✅ Suporte por email</li>
+                            </ul>
+                            <button class="w-full py-2 px-4 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                                Plano Atual
+                            </button>
+                        </div>
+
+                        <!-- Plano Intermediário -->
+                        <div class="border-2 border-eco-green rounded-xl p-6 relative">
+                            <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                                <span class="bg-eco-green text-white px-3 py-1 rounded-full text-sm font-medium">Recomendado</span>
+                            </div>
+                            <div class="text-center mb-4">
+                                <h4 class="text-lg font-semibold text-gray-900">Intermediário</h4>
+                                <div class="text-3xl font-bold text-eco-green mt-2">R$ 599</div>
+                                <p class="text-sm text-gray-600">/mês</p>
+                            </div>
+                            <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                                <li class="flex items-center">✅ Diagnóstico ESG completo</li>
+                                <li class="flex items-center">✅ 5 consultores por mês</li>
+                                <li class="flex items-center">✅ Relatórios semanais</li>
+                                <li class="flex items-center">✅ Chat com consultores</li>
+                                <li class="flex items-center">✅ Biblioteca ESG</li>
+                                <li class="flex items-center">✅ Suporte prioritário</li>
+                            </ul>
+                            <button class="w-full py-2 px-4 bg-eco-green text-white rounded-lg hover:bg-eco-dark">
+                                Fazer Upgrade
+                            </button>
+                        </div>
+
+                        <!-- Plano Premium -->
+                        <div class="border border-gray-200 rounded-xl p-6">
+                            <div class="text-center mb-4">
+                                <h4 class="text-lg font-semibold text-gray-900">Premium</h4>
+                                <div class="text-3xl font-bold text-gray-900 mt-2">R$ 999</div>
+                                <p class="text-sm text-gray-600">/mês</p>
+                            </div>
+                            <ul class="space-y-2 text-sm text-gray-600 mb-6">
+                                <li class="flex items-center">✅ Tudo do Intermediário</li>
+                                <li class="flex items-center">✅ Consultores ilimitados</li>
+                                <li class="flex items-center">✅ Relatórios personalizados</li>
+                                <li class="flex items-center">✅ Marketplace Verde</li>
+                                <li class="flex items-center">✅ Gestor dedicado</li>
+                                <li class="flex items-center">✅ Suporte 24/7</li>
+                            </ul>
+                            <button class="w-full py-2 px-4 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                                Fazer Upgrade
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-eco-light rounded-lg p-4">
+                        <h4 class="font-medium text-gray-900 mb-2">💡 Dica</h4>
+                        <p class="text-sm text-gray-600">O plano Intermediário oferece o melhor custo-benefício para universidades como a Unifor, com acesso completo aos consultores e biblioteca ESG.</p>
+                    </div>
+                </div>
+
+                <!-- Configurações de Créditos -->
+                <div id="creditos-tab" class="config-content p-6 hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Gerenciar Créditos</h3>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-eco-green">5 💎</div>
+                            <p class="text-sm text-gray-600">Créditos disponíveis</p>
+                        </div>
+                    </div>
+
+                    <!-- Pacotes de Créditos -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="border border-gray-200 rounded-xl p-6 text-center">
+                            <div class="text-4xl mb-4">💎</div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-2">Pacote Básico</h4>
+                            <div class="text-2xl font-bold text-eco-green mb-2">10 Créditos</div>
+                            <div class="text-xl font-semibold text-gray-900 mb-4">R$ 450</div>
+                            <p class="text-sm text-gray-600 mb-4">R$ 45 por crédito</p>
+                            <button class="w-full bg-eco-green text-white py-2 px-4 rounded-lg hover:bg-eco-dark">
+                                Comprar
+                            </button>
+                        </div>
+
+                        <div class="border-2 border-eco-green rounded-xl p-6 text-center relative">
+                            <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                                <span class="bg-eco-green text-white px-3 py-1 rounded-full text-sm font-medium">Mais Popular</span>
+                            </div>
+                            <div class="text-4xl mb-4">💎💎</div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-2">Pacote Intermediário</h4>
+                            <div class="text-2xl font-bold text-eco-green mb-2">25 Créditos</div>
+                            <div class="text-xl font-semibold text-gray-900 mb-4">R$ 1.000</div>
+                            <p class="text-sm text-gray-600 mb-4">R$ 40 por crédito</p>
+                            <button class="w-full bg-eco-green text-white py-2 px-4 rounded-lg hover:bg-eco-dark">
+                                Comprar
+                            </button>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-xl p-6 text-center">
+                            <div class="text-4xl mb-4">💎💎💎</div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-2">Pacote Premium</h4>
+                            <div class="text-2xl font-bold text-eco-green mb-2">50 Créditos</div>
+                            <div class="text-xl font-semibold text-gray-900 mb-4">R$ 1.750</div>
+                            <p class="text-sm text-gray-600 mb-4">R$ 35 por crédito</p>
+                            <button class="w-full bg-eco-green text-white py-2 px-4 rounded-lg hover:bg-eco-dark">
+                                Comprar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Histórico de Créditos -->
+                    <div class="bg-white border border-gray-200 rounded-xl p-6">
+                        <h4 class="font-semibold text-gray-900 mb-4">Histórico de Créditos</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-900">Consulta Dr. Eduardo Silva</p>
+                                    <p class="text-sm text-gray-600">15/03/2024 - ISO 14001</p>
+                                </div>
+                                <span class="text-red-600 font-medium">-1 💎</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-900">Compra de Créditos</p>
+                                    <p class="text-sm text-gray-600">10/03/2024 - Pacote Básico</p>
+                                </div>
+                                <span class="text-green-600 font-medium">+10 💎</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-900">Consulta Dra. Isabel Costa</p>
+                                    <p class="text-sm text-gray-600">08/03/2024 - Diversidade</p>
+                                </div>
+                                <span class="text-red-600 font-medium">-1 💎</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Elementos do DOM
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const toggleSidebarBtn = document.getElementById('toggleSidebar');
+
+        // Navegação da sidebar
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remover classe active de todos os links
+                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+                
+                // Adicionar classe active ao link clicado
+                this.classList.add('active');
+                
+                // Ocultar todas as seções
+                document.querySelectorAll('.section-content').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // Mostrar a seção correspondente
+                const sectionId = this.getAttribute('data-section') + '-section';
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+                
+                // Fechar sidebar no mobile
+                if (window.innerWidth < 1024) {
+                    sidebar.classList.add('-translate-x-full');
+                    sidebarOverlay.classList.add('hidden');
+                }
+            });
+        });
+
+        // Toggle sidebar no mobile
+        toggleSidebarBtn.addEventListener('click', function() {
+            sidebar.classList.toggle('-translate-x-full');
+            sidebarOverlay.classList.toggle('hidden');
+        });
+
+        // Fechar sidebar ao clicar no overlay
+        sidebarOverlay.addEventListener('click', function() {
+            sidebar.classList.add('-translate-x-full');
+            sidebarOverlay.classList.add('hidden');
+        });
+
+        // Responsividade
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 1024) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebarOverlay.classList.add('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+
+        // Tabs de Configuração
+        document.querySelectorAll('.config-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remover classe active de todas as tabs
+                document.querySelectorAll('.config-tab').forEach(t => {
+                    t.classList.remove('active', 'border-eco-green', 'text-eco-green');
+                    t.classList.add('border-transparent', 'text-gray-500');
+                });
+                
+                // Adicionar classe active à tab clicada
+                this.classList.add('active', 'border-eco-green', 'text-eco-green');
+                this.classList.remove('border-transparent', 'text-gray-500');
+                
+                // Ocultar todos os conteúdos das tabs
+                document.querySelectorAll('.config-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                
+                // Mostrar o conteúdo da tab correspondente
+                const tabId = this.getAttribute('data-tab') + '-tab';
+                const targetContent = document.getElementById(tabId);
+                if (targetContent) {
+                    targetContent.classList.remove('hidden');
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97a6d4478617f620',t:'MTc1NzA4Njg2OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
